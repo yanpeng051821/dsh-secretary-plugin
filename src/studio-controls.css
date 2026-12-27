@@ -1,0 +1,15 @@
+.nb-studio {container-type:inline-size}
+.nb-studio .nb-tools {flex-wrap:nowrap}
+.nb-studio-back {display:inline-flex;align-items:center;gap:6px;padding:7px;border:0;border-radius:7px;background:none;white-space:nowrap}
+.nb-studio-back:hover {background:var(--cs-fill)}
+.nb-studio .nb-save,.nb-studio .nb-choice,.nb-studio .cs-button {flex-shrink:0;white-space:nowrap}
+.nb-studio-frame {display:flex;flex:1;min-height:0}
+@container (max-width:580px){
+  .nb-studio-back span {display:none}
+  .nb-studio .nb-tools {padding-inline:7px;gap:5px}
+}
+@container (max-width:365px){
+  .nb-studio .nb-choice button {padding-inline:6px}
+  .nb-studio .nb-save svg {display:none}
+  .nb-studio .nb-tools {gap:3px;padding-inline:4px}
+}

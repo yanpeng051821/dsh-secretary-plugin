@@ -1,0 +1,122 @@
+#tools [data-syn=directory]{display:none}
+#space.syn-view{background:var(--bg);cursor:auto}
+.syn-note{display:flex;gap:clamp(28px,5vw,76px);align-items:start;max-width:1160px;margin:auto;padding:24px 34px 96px}
+.syn-index{flex:none;width:210px;position:sticky;top:18px;max-height:calc(100dvh - 92px);overflow:auto;scrollbar-width:thin;padding:2px}
+#list .syn-index{width:auto;position:static;max-height:none}
+.syn-label{display:flex;align-items:center;gap:8px;padding:22px 10px 8px;color:var(--sub);font-size:12px}
+.syn-label:first-child{padding-top:4px}
+.syn-label::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--tone)}
+.syn-index button{display:flex;width:100%;gap:10px;align-items:baseline;justify-content:start;text-align:left;color:var(--sub);padding:9px 10px;line-height:1.5;overflow-wrap:anywhere}
+.syn-index small,.syn-note h2 small{flex:none;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.syn-index button[aria-current]{background:var(--wash);color:var(--tone);font-weight:600}
+.syn-index button:hover{color:var(--tone)}
+.syn-note article{max-width:755px}
+.syn-heading,.syn-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px}
+.syn-heading{justify-content:space-between;color:var(--tone)}
+.syn-heading button,.syn-links button{color:var(--sub);padding:5px 8px;font-size:12px}
+.syn-heading button:hover,.syn-links button:hover{color:var(--tone);background:var(--wash)}
+.syn-note h1{margin:6px 0 22px}
+.syn-note section{border-top:1px solid var(--line);padding:22px 0 18px;scroll-margin:18px}
+.syn-note section:focus-visible{outline:2px solid var(--tone);outline-offset:4px;border-radius:4px}
+.syn-note h2{align-items:baseline;margin:0 0 10px;padding:0;border-bottom:none;font-size:16px;font-weight:600;line-height:1.65}
+.syn-note h2 small{color:var(--tone);font-weight:560}
+.syn-note p{line-height:1.95}
+.syn-links{margin:9px 0 0 -8px}
+
+.root .map-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:13px;margin-top:10px;opacity:.9;line-height:1.6}
+#listBody .syn-conclusion p{color:var(--ink);font-size:15px;line-height:1.85}
+:is(.syn-conclusion,.lead) .syn-links button{max-width:min(280px,100%)}
+:is(.syn-conclusion,.lead) .syn-links span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list[open]:has(.syn-pager){display:flex;flex-direction:column;overflow:hidden}
+#listBody:has(>.syn-pager){display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(65dvh,660px);padding:0;overflow:hidden}
+.syn-sources:has(+.syn-pager){overflow:auto;overscroll-behavior:contain;scroll-padding-block:4px;padding:8px clamp(14px,3vw,20px)}
+.syn-pager{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums;padding:9px 0;border-top:1px solid var(--line)}
+.syn-pager span{white-space:nowrap}
+.syn-sources>button{display:grid;text-align:left;justify-content:stretch;gap:5px;width:100%;padding:14px 12px;overflow-wrap:anywhere}
+.syn-sources>button+button{border-top:1px solid var(--line)}
+.syn-sources small,.syn-sources span{font-size:12px;color:var(--sub)}
+.syn-sources span{font-size:13px;line-height:1.75}
+
+.syn-evidence{color:var(--ink);line-height:1.75}
+.syn-evidence .between{color:var(--sub);font-size:12px}
+.syn-evidence h3{margin:12px 0;font-size:16px;outline:none}
+#listBody .syn-evidence p{color:var(--ink);font-size:14px;line-height:1.9}
+.syn-evidence .refs{margin:14px 0}
+.syn-evidence .facts{margin:10px 0;font-size:13px}
+body.has-topics.writing-mode .bar{display:none}
+@media(max-width:880px){
+ body.has-topics.writing-mode .bar{display:flex}
+}
+/* In the overview only groups and topics are drawn. A topic opens a second tree. */
+.syn-tree{
+ --arm:clamp(22px,2.6vw,42px);
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(155px,16vw,232px) minmax(0,1fr);
+ align-items:center;gap:var(--arm);padding:28px 2.7vw;position:relative;max-width:1550px;min-height:100%;
+ margin:auto;overflow-wrap:anywhere
+}
+.syn-tree.syn-one{grid-template-columns:minmax(120px,30%) minmax(0,1fr);max-width:860px}
+.syn-edges{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;fill:none;stroke-width:1.4;opacity:.4}
+.syn-tree h1{grid-row:1;grid-column:2;font-size:16px;background:var(--ink);color:var(--on-ink);padding:18px 12px;border-radius:12px;text-align:center;text-wrap:balance;line-height:1.6}
+.syn-tree h1:focus,.syn-heading+h1:focus{outline:none}
+.syn-side{display:grid;gap:28px}
+.syn-branch{display:grid;grid-template-columns:minmax(86px,30%) minmax(0,1fr);align-items:center;gap:var(--arm)}
+.syn-branch h2{background:var(--wash);color:var(--tone);padding:10px;border-radius:9px;text-align:center;font-size:14px;font-weight:600}
+.syn-left .syn-branch{grid-template-columns:minmax(0,1fr) minmax(86px,30%)}
+.syn-left h2{grid-column:2;grid-row:1}
+.syn-leaves{display:grid;gap:10px}
+.syn-leaves button{display:grid;gap:3px;padding:10px 13px;color:var(--tone);background:var(--surface);border:1px solid color-mix(in srgb,var(--tone) 20%,var(--bg));font-weight:570;justify-content:stretch;text-align:left;font-size:13px}
+.syn-leaves button:hover{background:var(--wash);border-color:var(--tone)}
+.syn-leaves small{font-size:12px;font-weight:420;color:var(--sub)}
+.syn-one .syn-left{display:none}
+.syn-one h1{grid-column:1}
+.syn-focus{max-width:1140px}
+.syn-focus .syn-branch{display:block}
+.syn-focus .syn-leaves button{padding:14px;font-size:14px}
+@media(max-width:880px){
+ #tools [data-syn=directory]{display:inline-flex}
+ .syn-note{display:block;padding:18px 20px 64px}
+ .syn-note .syn-index{display:none}
+ .syn-tree,.syn-tree.syn-one{display:block;max-width:640px;padding:22px}
+ .syn-edges{display:none}
+ .syn-tree h1{font-size:15px;padding:14px}
+ .syn-side,.syn-branch,.syn-left .syn-branch{display:block}
+ .syn-branch h2{margin:20px 0 0;text-align:left;padding:9px 14px;font-size:14px}
+ .syn-leaves{margin-left:16px;border-left:1px solid var(--line);padding:10px 0 0 19px}
+ .syn-leaves button{position:relative;display:flex;justify-content:space-between;gap:8px}
+ .syn-leaves button::before{content:'';position:absolute;top:50%;left:-20px;width:19px;border-top:1px solid var(--line)}
+ .syn-leaves small{flex-shrink:0}
+}
+@media(max-width:580px){
+ .has-topics #tools{flex-wrap:wrap;flex-shrink:1;gap:2px}
+ .has-topics #tools:has([data-syn=directory]){order:4;margin-left:auto}
+ .has-topics #docs{margin-left:0}
+ .syn-tree,.syn-tree.syn-one{padding:16px}
+ .syn-note{padding:14px 17px 64px}
+}
+
+/* Dates group final questions, not the individual records behind them. */
+.syn-timeline{display:flex;align-items:start;gap:clamp(28px,5vw,76px);max-width:1160px;margin:auto;padding:24px 34px 96px}
+.syn-days button{justify-content:space-between;font-variant-numeric:tabular-nums}
+.syn-days button:hover{color:var(--ink)}
+.syn-days small{color:var(--muted)}
+.syn-timeline article{max-width:755px}
+.syn-timeline h2{scroll-margin:18px;padding:0 0 12px;margin:16px 0 0;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;border:0}
+.syn-timeline h2:first-child{margin-top:0}
+.syn-timeline h2:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.syn-event{position:relative;border-left:1px solid var(--line);margin-left:5px;padding:0 0 26px 24px}
+.syn-event::before{content:'';position:absolute;left:-5px;top:6px;width:9px;height:9px;background:var(--tone);border-radius:50%;box-shadow:0 0 0 4px var(--bg)}
+.syn-event-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:12px;line-height:20px;color:var(--tone)}
+.syn-event-meta time{color:var(--sub);font-variant-numeric:tabular-nums}
+.syn-event h3{margin:3px 0 6px;font-size:16px;line-height:1.65;font-weight:600}
+.syn-event h3 button{padding:0;font:inherit;color:var(--ink);max-width:100%;text-align:left;overflow-wrap:anywhere}
+.syn-event h3 svg{color:var(--muted)}
+.syn-event h3 button:hover{color:var(--tone);background:none}
+.syn-event summary{width:fit-content;color:var(--sub);font-size:12px;padding:5px 0}
+.syn-event summary:hover{color:var(--tone)}
+.syn-event details:not([open]) summary>span:last-child,.syn-event details[open] summary>span:first-child,.syn-event .syn-preview:has(+details[open]){display:none}
+.syn-event .syn-links{margin-top:3px}
+@media(max-width:880px){
+ .syn-timeline{display:block;padding:18px 20px 64px}
+ .syn-timeline .syn-days{display:none}
+ .syn-event{padding-left:16px}
+}

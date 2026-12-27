@@ -1,0 +1,85 @@
+{
+  "name": "dsh-cognitive-secretary",
+  "version": "0.1.0",
+  "description": "Turn imported DeepSeek Harness sessions into editable notes, mind maps and timelines.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yanpeng051821/dsh-secretary-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yanpeng051821/dsh-secretary-plugin/issues"
+  },
+  "homepage": "https://github.com/yanpeng051821/dsh-secretary-plugin#readme",
+  "private": true,
+  "type": "module",
+  "main": "src/host.mjs",
+  "exports": {
+    ".": "./src/host.mjs",
+    "./client": "./dist/client.js"
+  },
+  "files": [
+    "src",
+    "docs",
+    "dist",
+    "cordis.patch.yml",
+    "THIRD_PARTY_NOTICES.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/service.mjs start",
+    "stop": "node scripts/service.mjs stop",
+    "status": "node scripts/service.mjs status",
+    "dev:pair": "node scripts/dev.mjs --pair"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "esbuild": "^0.28.2",
+    "markmap-common": "0.18.9",
+    "markmap-lib": "0.18.13",
+    "markmap-view": "0.18.13",
+    "simple-mind-map": "0.14.0-fix.3"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "csv-parse": "^7.0.3",
+    "d3-hierarchy": "3.1.2",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.79.0",
+    "mammoth": "^1.13.0",
+    "markdown-it": "^15.0.3",
+    "pdfjs-dist": "^6.5.438",
+    "sanitize-html": "^2.18.2"
+  }
+}

@@ -1,0 +1,40 @@
+.md-bar{display:none;flex:none;align-items:center;justify-content:center;gap:20px;min-width:0;padding:6px 16px;border-bottom:1px solid var(--line)}
+.writing-mode .md-bar{display:flex}
+.writing-mode[data-view=map]:not(.has-topics):not(:has(#detail .body-field)) .md-bar{display:none}
+.md-bar .seg{padding:3px;gap:2px;border-radius:8px}
+.md-bar .seg button{font-size:13px;line-height:18px;padding:5px 11px;border-radius:6px}
+.md-bar:has([aria-pressed=true]:last-child) .md-tools{visibility:hidden}
+.md-tools{display:flex;align-items:center;gap:3px;overflow:auto;scrollbar-width:thin;color:var(--sub)}
+.md-tools button{height:32px;width:32px;padding:0;flex:none;border-radius:6px}
+.md-tools button:hover{color:var(--ink)}
+.md-tools button:focus-visible{outline-offset:-2px}
+.md-tools svg{width:17px;height:17px}
+.md-tools button:nth-child(5),.md-tools button:nth-child(8){margin-left:8px}
+.writing-mode main .writing-page textarea.writing{
+  border:0;outline:0;margin:0;padding:2px 4px;border-radius:4px;min-width:0;background:transparent;caret-color:var(--accent);
+}
+.writing-mode main .writing-page textarea.writing:focus-visible{box-shadow:-2px 0 var(--accent);border-radius:1px}
+.writing-mode main .writing-page textarea.body-field{font-size:15px;line-height:1.9;tab-size:4;min-height:3em}
+.md-heading{position:relative;display:flex;align-items:baseline;gap:.42em;font-weight:590;font-size:16px;line-height:1.6;margin-bottom:6px}
+.md-heading>span{position:absolute;right:calc(100% + 5px);top:50%;transform:translateY(-50%);white-space:nowrap;font:500 13px/1.5 ui-monospace,monospace;color:var(--tone);opacity:0;user-select:none}
+.md-heading:is(:hover,:focus-within)>span{opacity:.75}
+.md-heading[data-level="1"]{font-size:21px;margin-bottom:10px}
+.md-heading[data-level="2"]{font-size:18px}
+.md-heading[data-level="3"]{font-size:17px}
+.syn-editor .md-heading .heading-field{font:inherit}
+.syn-editor .writing-item{padding:20px 0 12px}
+.syn-editor .md-heading+section{border:0}
+.md-rendered{overflow-wrap:anywhere;min-width:0;max-width:100%}
+.md-rendered:empty,.md-reading .md-heading>span{display:none}
+.md-reading .date-field+.md-rendered{font-size:13px;color:var(--sub)}
+.md-reading .body-field+.md-rendered{font-size:15px;line-height:1.88;letter-spacing:normal;font-weight:400;color:var(--ink)}
+.md-reading .writing-item>.heading-field+.md-rendered{font-size:16px;font-weight:600;margin-block:6px}
+@supports not (field-sizing:content){.writing-mode main .writing-page textarea.body-field{min-height:12em}}
+@media(max-width:940px){.md-heading>span{display:none}}
+@media(max-width:660px){
+ .md-bar{gap:8px;padding:5px 9px}
+ .md-tools{mask-image:linear-gradient(to right,black calc(100% - 12px),transparent);padding-right:10px}
+ .md-bar .seg button{padding-inline:7px;font-size:12px}
+ .md-tools{gap:0}
+ .md-heading[data-level="1"]{font-size:18px}
+}

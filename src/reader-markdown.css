@@ -1,0 +1,22 @@
+.reader-md{font-size:15px;line-height:1.88;min-width:0;max-width:100%;overflow-wrap:anywhere;color:var(--ink)}
+.prose .reader-md{font-size:inherit}
+.syn-evidence .reader-md,.review-diff .reader-md{font-size:14px}
+.reader-md :where(h5,h6,p,blockquote,ol,ul,pre,hr){margin:0}
+.reader-md p{white-space:normal}
+.reader-md>:not(:first-child),.reader-md li>p+p{margin-top:.72em}
+.reader-md :is(h5,h6){font-size:1em;font-weight:620;line-height:1.55}
+.reader-md h5{font-size:1.08em}
+.reader-md *+:is(h5,h6){margin-top:1.1em}
+.reader-md :is(ol,ul){padding-inline-start:1.6em}
+.reader-md li+li{margin-top:.2em}
+.reader-md li::marker{color:var(--sub)}
+.reader-md blockquote{border-inline-start:3px solid var(--line);padding-inline-start:1em}
+.reader-md blockquote p{color:var(--sub)}
+.reader-md hr{border:0;border-top:1px solid var(--line)}
+.reader-md code{font:.9em/1.7 'SFMono-Regular',Consolas,monospace;padding:.1em .28em;background:var(--pale);border-radius:4px}
+.reader-md pre,.reader-md .grid{max-width:100%;overflow:auto;overscroll-behavior-inline:contain;border-radius:8px}
+.reader-md pre{background:var(--pale);padding:.85em 1em;line-height:1.65;font-size:inherit;tab-size:4}
+.reader-md pre code{padding:0;background:none;white-space:pre}
+.reader-md .grid{border:1px solid var(--line)}
+.reader-md .grid:focus-visible{outline:2px solid var(--accent)}
+.review-diff .reader-md strong{display:inline;margin:0}

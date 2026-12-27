@@ -1,0 +1,51 @@
+/* Keep filenames with the full answer. The library stays available from every view. */
+.syn-links:has([data-syn=answer][aria-expanded=false])+.attachments,
+.syn-event:has(>details:not([open]))>.attachments{display:none}
+:is(.syn-event,.syn-note) .attachments{margin:4px 0 0 -8px;gap:4px}
+:is(.syn-event,.syn-note) .attachment{font-size:13px;color:var(--tone);background:none;padding:5px 8px;border:0;gap:5px}
+:is(.syn-event,.syn-note) .attachment:hover{background:var(--wash)}
+:is(.syn-event,.syn-note) .attachment>svg:last-child{display:none}
+#fileBody:focus{outline:none}
+#papers .paper .reader-md{font-size:inherit}
+#papers .reader-md h5{font-size:1.25em;line-height:1.55}
+#papers .reader-md h6{font-size:1.08em}
+#papers .reader-md>:first-child{margin-top:0}
+#papers .reader-md blockquote{border-left-color:var(--line)}
+#papers .reader-md pre{padding:.85em 1em;font-size:inherit;white-space:pre}
+#fileTools [data-do=editPaper]{position:relative;border:0;padding:7px}
+#fileTools [data-do=editPaper]:is(:hover,:focus-visible)::after{
+  content:attr(aria-label);position:absolute;z-index:2;pointer-events:none;top:calc(100% + 6px);right:0;
+  padding:5px 9px;border-radius:6px;color:var(--surface);background:var(--ink);font-size:12px;line-height:1.45
+}
+#paperEditor,#paperFoot{display:flex;align-items:center;gap:14px;padding:9px 18px;flex:none}
+#paperEditor{border-bottom:1px solid var(--line);min-width:0}
+#paperEditor .seg{padding:3px;gap:2px;border-radius:8px}
+#paperEditor .seg button{padding:5px 10px;font-size:13px;line-height:18px}
+#fileBody:has(textarea:not([hidden])){display:flex;overflow:hidden}
+#fileBody textarea{width:min(100%,47em);display:block;box-sizing:border-box;margin:0 auto;border:none;resize:none;background:var(--surface);color:var(--ink);font:var(--body-size)/1.85 var(--notebook-font,system-ui);padding:24px 28px;tab-size:4;caret-color:var(--accent);scrollbar-width:thin}
+#fileBody textarea:focus{outline:none}
+#paperFoot{border-top:1px solid var(--line);gap:8px}
+#paperFoot>span{color:var(--sub);margin-right:auto;overflow-wrap:anywhere;max-height:22dvh;overflow:auto}
+#paperFoot button{flex:none}
+#paperSave{color:var(--on-ink);background:var(--ink)}
+#paperFoot [data-do=discardPaper]{color:color-mix(in srgb,#db4031 70%,var(--ink))}
+#fileBody .library .muted:only-child{margin:10px 0 4px}
+@media(max-width:620px){
+ #paperEditor,#paperFoot{flex-wrap:wrap;gap:6px;padding:8px 12px}
+ #paperEditor .md-tools{width:100%}
+ #paperEditor .md-tools button{height:30px;width:30px}
+ #paperEditor .md-tools button:nth-child(5),#paperEditor .md-tools button:nth-child(8){margin-left:0}
+ #fileBody textarea{padding:17px}
+ #paperFoot{justify-content:flex-end}
+ #paperFoot>span{font-size:12px}
+ #paperFoot button{padding:6px 9px}
+}
+@media(max-width:450px){
+ #paperFoot>span{width:100%}
+ #papers .fileHead .tools button{padding-inline:5px}
+}
+@media(max-height:460px){
+ #paperEditor,#paperFoot{padding-block:4px;flex-wrap:nowrap}
+ #paperFoot>span{font-size:12px}
+ .fileHead{padding-block:5px}
+}
